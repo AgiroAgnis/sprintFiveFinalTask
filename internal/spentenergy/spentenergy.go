@@ -18,24 +18,24 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	// TODO: реализовать функцию
 
 	// checking for a negative number of steps
-	if steps < 0 {
-		return 0, fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be at least zero", steps)
+	if steps <= 0 {
+		return 0, fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be greater then zero", steps)
 	}
 
 	// checking for the correct weight
 	// (the weight of a healthy adult cannot be less than 35 or more than 150)
-	if weight < 35.0 || weight > 150.0 {
-		return 0, fmt.Errorf("incorrect weight: %.2f, should be in the range [35.0, 150.0]", weight)
+	if weight < 0.0 || weight > 150.0 {
+		return 0, fmt.Errorf("incorrect weight: %.2f, should be in the range [0.0, 150.0]", weight)
 	}
 
 	// checking for the correct height
 	// (the height of a healthy adult cannot be less than 140 or more than 250)
-	if height < 1.40 || height > 2.50 {
-		return 0, fmt.Errorf("incorrect height: %.2f, should be in the range [1.40, 2.50]", height)
+	if height < 0.0 || height > 2.50 {
+		return 0, fmt.Errorf("incorrect height: %.2f, should be in the range [0.0, 2.50]", height)
 	}
 
 	// checking that the duration is greater than zero
-	if duration < 0 {
+	if duration <= 0 {
 		return 0, fmt.Errorf("incorrect duration: %v, the duration must be greater than zero", duration)
 	}
 
@@ -55,24 +55,24 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	// TODO: реализовать функцию
 
 	// checking for a negative number of steps
-	if steps < 0 {
-		return 0, fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be at least zero", steps)
+	if steps <= 0 {
+		return 0, fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be greater then zero", steps)
 	}
 
 	// checking for the correct weight
 	// (the weight of a healthy adult cannot be less than 35 or more than 150)
-	if weight < 35.0 || weight > 150.0 {
-		return 0, fmt.Errorf("incorrect weight: %.2f, should be in the range [35.0, 150.0]", weight)
+	if weight < 0.0 || weight > 150.0 {
+		return 0, fmt.Errorf("incorrect weight: %.2f, should be in the range [0.0, 150.0]", weight)
 	}
 
 	// checking for the correct height
 	// (the height of a healthy adult cannot be less than 140 or more than 250)
-	if height < 1.40 || height > 2.50 {
-		return 0, fmt.Errorf("incorrect height: %.2f, should be in the range [1.40, 2.50]", height)
+	if height < 0.0 || height > 2.50 {
+		return 0, fmt.Errorf("incorrect height: %.2f, should be in the range [0.0, 2.50]", height)
 	}
 
 	// checking that the duration is greater than zero
-	if duration < 0 {
+	if duration <= 0 {
 		return 0, fmt.Errorf("incorrect duration: %v, the duration must be greater than zero", duration)
 	}
 

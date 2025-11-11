@@ -25,7 +25,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	// checking for incorrect data entry
 	if len(parts) != 2 {
-		return fmt.Errorf("")
+		return fmt.Errorf("incorrect data entry")
 	}
 
 	// checking for the int data type
@@ -35,8 +35,8 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 
 	// checking for a negative number of steps
-	if ds.Steps < 0 {
-		return fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be at least zero", ds.Steps)
+	if ds.Steps <= 0 {
+		return fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be greater then zero", ds.Steps)
 	}
 
 	// checking for the time.Duration data type
@@ -57,11 +57,8 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 func (ds DaySteps) ActionInfo() (string, error) {
 	// TODO: реализовать функцию
 
-	var calories float64
-	var err error
-
 	dist := spentenergy.Distance(ds.Steps, ds.Height)
-	calories, err = spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
+	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 
 	if err != nil {
 		return "", err

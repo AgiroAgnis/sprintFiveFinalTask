@@ -37,8 +37,8 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 
 	// checking for a negative number of steps
-	if t.Steps < 0 {
-		return fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be at least zero", t.Steps)
+	if t.Steps <= 0 {
+		return fmt.Errorf("incorrect numbers of steps: %d, the number of steps must be greater then zero", t.Steps)
 	}
 
 	t.TrainingType = parts[1]
