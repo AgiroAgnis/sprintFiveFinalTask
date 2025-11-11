@@ -91,12 +91,12 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	// TODO: реализовать функцию
 
 	// checking for a negative number of steps
-	if steps < 0 {
+	if steps <= 0 {
 		return 0
 	}
 
 	// checking that the duration is greater than zero
-	if duration < 0 {
+	if duration <= 0 {
 		return 0
 	}
 

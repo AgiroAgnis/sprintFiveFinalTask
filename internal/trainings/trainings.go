@@ -63,7 +63,7 @@ func (t Training) ActionInfo() (string, error) {
 
 	dist := spentenergy.Distance(t.Steps, t.Height)
 
-	mSpeed := spentenergy.MeanSpeed(t.Steps, t.Weight, t.Duration)
+	mSpeed := spentenergy.MeanSpeed(t.Steps, t.Height, t.Duration)
 
 	var calories float64
 	var err error
